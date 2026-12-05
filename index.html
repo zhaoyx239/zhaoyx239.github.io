@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#f8f9f5">
   <link rel="canonical" href="https://zhaoyx239.github.io/">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="metrics.js"></script>
   <title>Yuxiang Zhao | Speech Research</title>
 </head>
 <body>
@@ -15,6 +16,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="#main"><span aria-hidden="true">YZ</span> Yuxiang Zhao</a>
       <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
         <a href="#publications">Papers</a>
         <a href="#background-heading">Background</a>
       </nav>
@@ -35,50 +37,92 @@
       </div>
     </section>
 
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-heading"><h2 id="projects-heading">Research projects</h2></div>
+      <section class="track" aria-labelledby="translation">
+        <h3 id="translation">Speech translation &amp; evaluation</h3>
+        <div class="project-list">
+          <article>
+            <h4><a href="https://arxiv.org/abs/2610.36777">S3-S2ST</a></h4>
+            <p>S3-S2ST translates between English and Chinese while the speaker is still talking. We align segments of the source speech with their translations so the model learns when to listen and when to speak. On RealSI, letting the model check how much audio was queued for playback improved translation quality with little change in the time to first speech.</p>
+            <div class="resources">
+              <a href="https://github.com/zhaoyx239/S3-S2ST" data-stars>GitHub · <b>12</b> stars <small>(Dec 5, 2026)</small></a>
+              <a href="https://huggingface.co/zhaoyx39" data-models="zhaoyx39/S3-S2ST zhaoyx39/S3-S2ST-4B-Streaming zhaoyx39/S3-S2ST-4B-Offline">Hugging Face · <b>306</b> downloads / 30 days across 3 models <small>(Dec 5, 2026)</small></a>
+            </div>
+          </article>
+          <article>
+            <h4><a href="https://arxiv.org/abs/2607.17544">X-Translator</a></h4>
+            <p>X-Translator connects streaming speech recognition, machine translation and speech synthesis for live multilingual conversations. It translates stable portions of the transcript and keeps a separate voice prompt for each speaker as turns change. In tests on short English and Chinese utterances, its translations most closely matched the source speaker’s voice in both directions among the systems compared.</p>
+            <div class="resources">
+              <a href="https://github.com/zhaoyx239/X-Translator" data-stars>GitHub · <b>43</b> stars <small>(Dec 5, 2026)</small></a>
+              <a href="https://translate.sjtuxlance.com/">Live demo</a>
+            </div>
+          </article>
+          <article>
+            <h4><a href="https://arxiv.org/abs/2605.30792">OpenSTBench</a></h4>
+            <p>OpenSTBench evaluates offline and streaming speech translation systems that produce text or speech. Alongside translation accuracy, it measures how well the output preserves the speaker’s voice, emotion and timing, and how long listeners wait for a translation. In tests on six systems translating between English and Chinese, the strongest text translations and the closest matches to the original voice came from different systems.</p>
+            <div class="resources">
+              <a href="https://github.com/sjtuayj/OpenSTBench" data-stars>GitHub · <b>22</b> stars <small>(Dec 5, 2026)</small></a>
+              <a href="https://huggingface.co/datasets/ayj111/openstbench-paired-set">Paired speech dataset</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="track" aria-labelledby="privacy">
+        <h3 id="privacy">Speech privacy &amp; security</h3>
+        <div class="project-list">
+          <article>
+            <h4><a href="https://arxiv.org/abs/2604.17000">Utility-preserved speech anonymization</a></h4>
+            <p>F3-VA changes a speaker’s voice, and a speech editor replaces identifying details such as names in the recording. We tested whether the resulting recordings could still train models for speech recognition, synthesis and emotion recognition. On LibriSpeech test-clean, a recognizer trained on voice-anonymized speech had a word error rate of 2.46%, compared with 2.22% for one trained on the original recordings.</p>
+          </article>
+          <article>
+            <h4><a href="https://arxiv.org/abs/2507.03887">Traceable TTS</a></h4>
+            <p>Traceable TTS identifies speech produced by a particular synthesizer without adding a watermark to the audio. We trained F5-TTS alongside a detector that learns to recognize its output. On a test set that included real speech and three other synthesizers, joint training raised attribution accuracy from 85.60% to 89.38% while preserving synthesis quality.</p>
+            <div class="resources">
+              <a href="https://github.com/zhaoyx239/Traceable-TTS" data-stars>GitHub · <b>14</b> stars <small>(Dec 5, 2026)</small></a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
     <section class="section" id="publications" aria-labelledby="publication-heading">
       <div class="section-heading">
         <h2 id="publication-heading">Papers</h2>
         <p>Publications and preprints. <sup>*</sup> Equal contribution. <sup>†</sup> Corresponding author.</p>
       </div>
-      <h3 class="paper-topic">Speech translation &amp; evaluation</h3>
       <ol class="papers">
         <li id="paper-s3"><span class="badge">arXiv 2026</span><div>
-          <h3><a href="https://arxiv.org/abs/2610.36777">S3-S2ST: Semantically Supervised Streaming Speech-to-Speech Translation ↗</a></h3>
-          <p><strong>Yuxiang Zhao</strong><sup>*</sup>, Zhiyun Fan<sup>*</sup>, Yu Pu, Yanjie An, Yushen Chen, Wenrui Liang, Baiji Liu, Yunchong Xiao, Zhaoci Liu, Keqi Deng, Kai Yu, Zhifu Gao, Xiangang Li, Xie Chen<sup>†</sup> · <a href="https://github.com/QwenAudio/S3-S2ST">Code</a> · <a href="https://huggingface.co/zhaoyx39/S3-S2ST">Model</a></p>
+          <h3><a href="https://arxiv.org/abs/2610.36777">S3-S2ST: Semantically Supervised Streaming Speech-to-Speech Translation</a></h3>
+          <p><strong>Yuxiang Zhao</strong><sup>*</sup>, Zhiyun Fan<sup>*</sup>, Yu Pu, Yanjie An, Yushen Chen, Wenrui Liang, Baiji Liu, Yunchong Xiao, Zhaoci Liu, Keqi Deng, Kai Yu, Zhifu Gao, Xiangang Li, Xie Chen<sup>†</sup></p>
         </div></li>
         <li id="paper-xtranslator"><span class="badge">arXiv 2026</span><div>
-          <h3><a href="https://arxiv.org/abs/2607.17544">X-Translator: A Real-Time Multilingual Speaker-Aware Speech-to-Speech Translation System ↗</a></h3>
-          <p><strong>Yuxiang Zhao</strong><sup>*</sup>, Yichi Zhang<sup>*</sup>, Yanjie An<sup>*</sup>, Yanqiao Zhu, Zhanxun Liu, Yushen Chen, Qixi Zheng, Haina Zhu, Yunchong Xiao, Keqi Deng, Shuai Fan, Kai Yu, Xie Chen<sup>†</sup> · <a href="https://github.com/zhaoyx239/X-Translator">Code</a> · <a href="https://translate.sjtuxlance.com/">Live demo</a></p>
+          <h3><a href="https://arxiv.org/abs/2607.17544">X-Translator: A Real-Time Multilingual Speaker-Aware Speech-to-Speech Translation System</a></h3>
+          <p><strong>Yuxiang Zhao</strong><sup>*</sup>, Yichi Zhang<sup>*</sup>, Yanjie An<sup>*</sup>, Yanqiao Zhu, Zhanxun Liu, Yushen Chen, Qixi Zheng, Haina Zhu, Yunchong Xiao, Keqi Deng, Shuai Fan, Kai Yu, Xie Chen<sup>†</sup></p>
         </div></li>
         <li id="paper-openstbench"><span class="badge">arXiv 2026</span><div>
-          <h3><a href="https://arxiv.org/abs/2605.30792">OpenSTBench: Beyond Semantic Evaluation for Speech Translation ↗</a></h3>
-          <p>Yanjie An<sup>*</sup>, <strong>Yuxiang Zhao</strong><sup>*</sup>, Yichi Zhang, Qixi Zheng, Yujie Tu, Keqi Deng, Kai Yu, Xie Chen<sup>†</sup> · <a href="https://github.com/sjtuayj/OpenSTBench">Code &amp; data</a></p>
+          <h3><a href="https://arxiv.org/abs/2605.30792">OpenSTBench: Beyond Semantic Evaluation for Speech Translation</a></h3>
+          <p>Yanjie An<sup>*</sup>, <strong>Yuxiang Zhao</strong><sup>*</sup>, Yichi Zhang, Qixi Zheng, Yujie Tu, Keqi Deng, Kai Yu, Xie Chen<sup>†</sup></p>
         </div></li>
-      </ol>
-      <h3 class="paper-topic">Speech privacy &amp; traceability</h3>
-      <ol class="papers">
         <li id="paper-anonymization"><span class="badge journal">IEEE TASLP 2026</span><div>
-          <h3><a href="https://ieeexplore.ieee.org/abstract/document/11493752">Anonymization, Not Elimination: Utility-Preserved Speech Anonymization ↗</a></h3>
+          <h3><a href="https://ieeexplore.ieee.org/abstract/document/11493752">Anonymization, Not Elimination: Utility-Preserved Speech Anonymization</a></h3>
           <p>Yunchong Xiao<sup>*</sup>, <strong>Yuxiang Zhao</strong><sup>*</sup>, Ziyang Ma, Shuai Wang, Kai Yu, Jiachun Liao, Xie Chen<sup>†</sup></p>
         </div></li>
-        <li id="paper-traceable"><span class="badge journal" aria-label="Accepted at NCMMSC 2025">NCMMSC 2025</span><div>
-          <h3><a href="https://arxiv.org/abs/2507.03887">Traceable TTS: Toward Watermark-Free TTS with Strong Traceability ↗</a></h3>
-          <p><strong>Yuxiang Zhao</strong>, Yunchong Xiao, Yushen Chen, Zhikang Niu, Shuai Wang, Kai Yu, Xie Chen<sup>†</sup> · <a href="https://github.com/zhaoyx239/Traceable-TTS">Code</a></p>
-        </div></li>
-      </ol>
-      <h3 class="paper-topic">Voice conversion &amp; spoken dialogue</h3>
-      <ol class="papers">
         <li id="paper-xvc"><span class="badge journal">ACM MM 2026</span><div>
-          <h3><a href="https://arxiv.org/abs/2604.12456">X-VC: Zero-shot Streaming Voice Conversion in Codec Space ↗</a></h3>
-          <p>Qixi Zheng, <strong>Yuxiang Zhao</strong>, Tianrui Wang, Wenxi Chen, Kele Xu, Yikang Li, Qinyuan Cheng, Xipeng Qiu, Kai Yu, Xie Chen<sup>†</sup> · <a href="https://github.com/Jerrister/X-VC">Code</a></p>
+          <h3><a href="https://arxiv.org/abs/2604.12456">X-VC: Zero-shot Streaming Voice Conversion in Codec Space</a></h3>
+          <p>Qixi Zheng, <strong>Yuxiang Zhao</strong>, Tianrui Wang, Wenxi Chen, Kele Xu, Yikang Li, Qinyuan Cheng, Xipeng Qiu, Kai Yu, Xie Chen<sup>†</sup></p>
         </div></li>
         <li id="paper-duplug"><span class="badge">arXiv 2026</span><div>
-          <h3><a href="https://arxiv.org/abs/2603.14877">SoulX-Duplug: Plug-and-Play Streaming State Prediction Module for Realtime Full-Duplex Speech Conversation ↗</a></h3>
-          <p>Ruiqi Yan, Wenxi Chen, Zhanxun Liu, Ziyang Ma, Haopeng Lin, Hanlin Wen, Hanke Xie, Jun Wu, Yuzhe Liang, <strong>Yuxiang Zhao</strong>, Pengchao Feng, Jiale Qian, Hao Meng, Yuhang Dai, Shunshun Yin, Ming Tao, Lei Xie, Kai Yu, Xinsheng Wang, Xie Chen<sup>†</sup> · <a href="https://github.com/Soul-AILab/SoulX-Duplug">Code</a> · <a href="https://huggingface.co/Soul-AILab/SoulX-Duplug-0.6B">Model</a> · <a href="https://huggingface.co/datasets/Soul-AILab/SoulX-Duplug-Eval">Dataset</a></p>
+          <h3><a href="https://arxiv.org/abs/2603.14877">SoulX-Duplug: Plug-and-Play Streaming State Prediction Module for Realtime Full-Duplex Speech Conversation</a></h3>
+          <p>Ruiqi Yan, Wenxi Chen, Zhanxun Liu, Ziyang Ma, Haopeng Lin, Hanlin Wen, Hanke Xie, Jun Wu, Yuzhe Liang, <strong>Yuxiang Zhao</strong>, Pengchao Feng, Jiale Qian, Hao Meng, Yuhang Dai, Shunshun Yin, Ming Tao, Lei Xie, Kai Yu, Xinsheng Wang, Xie Chen<sup>†</sup></p>
         </div></li>
         <li id="paper-xtalk"><span class="badge">arXiv 2025</span><div>
-          <h3><a href="https://arxiv.org/abs/2512.18706">X-Talk: On the Underestimated Potential of Modular Speech-to-Speech Dialogue System ↗</a></h3>
-          <p>Zhanxun Liu, Yifan Duan, Mengmeng Wang, Pengchao Feng, Haotian Zhang, Xiaoyu Xing, Yijia Shan, Haina Zhu, <strong>Yuxiang Zhao</strong>, Bei Liu, Yuhang Dai, Chaochao Lu, Xipeng Qiu, Lei Xie, Lan Wang, Nan Yan, Zilong Zheng, Ziyang Ma, Kai Yu, Xie Chen · <a href="https://github.com/xcc-zach/xtalk">Code</a></p>
+          <h3><a href="https://arxiv.org/abs/2512.18706">X-Talk: On the Underestimated Potential of Modular Speech-to-Speech Dialogue System</a></h3>
+          <p>Zhanxun Liu, Yifan Duan, Mengmeng Wang, Pengchao Feng, Haotian Zhang, Xiaoyu Xing, Yijia Shan, Haina Zhu, <strong>Yuxiang Zhao</strong>, Bei Liu, Yuhang Dai, Chaochao Lu, Xipeng Qiu, Lei Xie, Lan Wang, Nan Yan, Zilong Zheng, Ziyang Ma, Kai Yu, Xie Chen</p>
+        </div></li>
+        <li id="paper-traceable"><span class="badge journal" aria-label="Accepted at NCMMSC 2025">NCMMSC 2025</span><div>
+          <h3><a href="https://arxiv.org/abs/2507.03887">Traceable TTS: Toward Watermark-Free TTS with Strong Traceability</a></h3>
+          <p><strong>Yuxiang Zhao</strong>, Yunchong Xiao, Yushen Chen, Zhikang Niu, Shuai Wang, Kai Yu, Xie Chen<sup>†</sup></p>
         </div></li>
       </ol>
     </section>
