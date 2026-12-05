@@ -14,16 +14,11 @@ async function refreshMetric(link) {
   const models = link.dataset.models;
   const key = "research-metric-v1:" + (models ? "downloadsAllTime:" + models : link.href);
   const count = link.querySelector("b");
-  const date = link.querySelector("small");
   // Storage is optional. Requests also run on a first visit or in private mode.
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     if (saved && Number.isSafeInteger(saved.count) && saved.count >= 0) {
       count.textContent = saved.count.toLocaleString("en");
-      if (date) {
-        const day = new Date(saved.checked).toLocaleDateString("en", { dateStyle: "medium" });
-        date.textContent = `(${day})`;
-      }
     }
   } catch { /* Keep the HTML reading. */ }
 
@@ -38,8 +33,7 @@ async function refreshMetric(link) {
       value = await readCount(`https://api.github.com/repos${new URL(link.href).pathname}`, "stargazers_count");
     }
     count.textContent = value.toLocaleString("en");
-    if (date) date.hidden = true;
-    localStorage.setItem(key, JSON.stringify({ count: value, checked: Date.now() }));
+    localStorage.setItem(key, JSON.stringify({ count: value }));
   } catch { /* Keep the last complete reading when an API is unavailable. */ }
 }
 

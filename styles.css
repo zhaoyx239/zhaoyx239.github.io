@@ -55,9 +55,13 @@ sup { line-height: 0; }
 .project-list h4 a { color: var(--ink); text-decoration: none; }
 .project-list h4 a:hover { color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; }
 .project-list p { color: var(--muted); }
-.resources { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: auto; padding-top: 1rem; font-size: .875rem; }
+.resources { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .6rem; margin-top: auto; padding-top: 1rem; font-size: .875rem; }
+.resources :is([data-stars], [data-models]) { display: inline-flex; align-items: stretch; border: 1px solid var(--line); border-radius: .3rem; overflow: hidden; background: var(--paper); color: var(--ink); font-size: .8125rem; line-height: 1.65; text-decoration: none; white-space: nowrap; }
+.resources :is([data-stars], [data-models]):hover { border-color: var(--green); background: var(--tint); }
+.resources .metric-icon { display: grid; place-items: center; width: 1.6rem; background: #293b34; color: #fff; font-weight: 700; }
+.resources [data-models] .metric-icon { background: var(--green); }
+.resources .metric-icon + span { padding: .1rem .45rem; }
 .resources b { font-variant-numeric: tabular-nums; }
-.resources small { color: var(--muted); font-size: .8rem; }
 .papers { padding: 0; margin: 0; list-style: none; }
 .papers li { display: grid; grid-template-columns: 8.75rem minmax(0, 1fr); align-items: start; gap: .5rem 1.25rem; border-top: 1px solid var(--line); padding: 1rem .45rem; }
 .papers li:last-child { border-bottom: 1px solid var(--line); }
