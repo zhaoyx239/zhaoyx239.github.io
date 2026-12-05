@@ -1,4 +1,4 @@
-// The HTML includes dated readings for offline visits and API rate limits.
+// The HTML includes verified readings for offline visits and API rate limits.
 async function readCount(url, field) {
   const response = await fetch(url, {
     cache: "no-store",
@@ -12,31 +12,33 @@ async function readCount(url, field) {
 
 async function refreshMetric(link) {
   const models = link.dataset.models;
-  const key = "research-metric-v1:" + (models || link.href);
+  const key = "research-metric-v1:" + (models ? "downloadsAllTime:" + models : link.href);
   const count = link.querySelector("b");
   const date = link.querySelector("small");
   // Storage is optional. Requests also run on a first visit or in private mode.
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     if (saved && Number.isSafeInteger(saved.count) && saved.count >= 0) {
-      const day = new Date(saved.checked).toLocaleDateString("en", { dateStyle: "medium" });
       count.textContent = saved.count.toLocaleString("en");
-      date.textContent = `(${day})`;
+      if (date) {
+        const day = new Date(saved.checked).toLocaleDateString("en", { dateStyle: "medium" });
+        date.textContent = `(${day})`;
+      }
     }
-  } catch { /* Keep the dated HTML reading. */ }
+  } catch { /* Keep the HTML reading. */ }
 
   try {
     let value;
     if (models) {
       const downloads = await Promise.all(models.split(/\s+/).map(id =>
-        readCount(`https://huggingface.co/api/models/${id}?expand=downloads`, "downloads")
+        readCount(`https://huggingface.co/api/models/${id}?expand=downloadsAllTime`, "downloadsAllTime")
       ));
       value = downloads.reduce((sum, n) => sum + n, 0);
     } else {
       value = await readCount(`https://api.github.com/repos${new URL(link.href).pathname}`, "stargazers_count");
     }
     count.textContent = value.toLocaleString("en");
-    date.hidden = true;
+    if (date) date.hidden = true;
     localStorage.setItem(key, JSON.stringify({ count: value, checked: Date.now() }));
   } catch { /* Keep the last complete reading when an API is unavailable. */ }
 }
