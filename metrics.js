@@ -1,13 +1,37 @@
-// The HTML includes verified readings for offline visits and API rate limits.
-async function readCount(url, field) {
+async function readJson(url) {
   const response = await fetch(url, {
     cache: "no-store",
     signal: AbortSignal.timeout(8000),
   });
   if (!response.ok) throw new Error(`Metric request failed (${response.status})`);
-  const value = (await response.json())[field];
+  return response.json();
+}
+
+async function readCount(url, field) {
+  const value = (await readJson(url))[field];
   if (!Number.isSafeInteger(value) || value < 0) throw new Error("Invalid count");
   return value;
+}
+
+function isCompactCount(value) {
+  return typeof value === "string" && /^\d+(?:\.\d+)?[kMGT]$/i.test(value);
+}
+
+async function readStars(link) {
+  const path = new URL(link.href).pathname;
+  try {
+    return await readCount(`https://api.github.com/repos${path}`, "stargazers_count");
+  } catch {
+    // Shields retrieves GitHub stars independently of the visitor's API quota.
+    const badge = await readJson(`https://img.shields.io/github/stars${path}.json`);
+    if (badge.label === "stars") {
+      if (isCompactCount(badge.message)) return badge.message;
+      if (/^\d+$/.test(badge.message) && Number.isSafeInteger(Number(badge.message))) {
+        return Number(badge.message);
+      }
+    }
+    throw new Error("No star count available");
+  }
 }
 
 async function refreshMetric(link) {
@@ -17,10 +41,11 @@ async function refreshMetric(link) {
   // Storage is optional. Requests also run on a first visit or in private mode.
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    if (saved && Number.isSafeInteger(saved.count) && saved.count >= 0) {
+    if (saved && ((Number.isSafeInteger(saved.count) && saved.count >= 0) ||
+        (!models && isCompactCount(saved.count)))) {
       count.textContent = saved.count.toLocaleString("en");
     }
-  } catch { /* Keep the HTML reading. */ }
+  } catch { /* Continue without local storage. */ }
 
   try {
     let value;
@@ -30,11 +55,30 @@ async function refreshMetric(link) {
       ));
       value = downloads.reduce((sum, n) => sum + n, 0);
     } else {
-      value = await readCount(`https://api.github.com/repos${new URL(link.href).pathname}`, "stargazers_count");
+      value = await readStars(link);
+      link.title = "View GitHub repository";
     }
     count.textContent = value.toLocaleString("en");
-    localStorage.setItem(key, JSON.stringify({ count: value }));
-  } catch { /* Keep the last complete reading when an API is unavailable. */ }
+    try {
+      localStorage.setItem(key, JSON.stringify({ count: value }));
+    } catch { /* The refreshed value is already on screen. */ }
+  } catch {
+    if (!models) link.title = count.textContent === "—"
+      ? "Star count unavailable. View on GitHub."
+      : "Last available star count. View on GitHub.";
+  }
 }
 
-document.querySelectorAll("[data-stars], [data-models]").forEach(refreshMetric);
+document.querySelectorAll("[data-models]").forEach(refreshMetric);
+
+const starRefreshInterval = 5 * 60 * 1000;
+let lastStarRefresh = -Infinity;
+function refreshVisibleStars() {
+  if (document.hidden || performance.now() - lastStarRefresh < starRefreshInterval) return;
+  lastStarRefresh = performance.now();
+  document.querySelectorAll("[data-stars]").forEach(refreshMetric);
+}
+
+refreshVisibleStars();
+setInterval(refreshVisibleStars, starRefreshInterval);
+document.addEventListener("visibilitychange", refreshVisibleStars);
