@@ -18,7 +18,8 @@ function isCompactCount(value) {
 }
 
 async function readStars(link) {
-  const path = new URL(link.href).pathname;
+  // GitHub assigns stars to repositories, including projects linked by subdirectory.
+  const path = new URL(link.href).pathname.split("/").slice(0, 3).join("/");
   try {
     return await readCount(`https://api.github.com/repos${path}`, "stargazers_count");
   } catch {

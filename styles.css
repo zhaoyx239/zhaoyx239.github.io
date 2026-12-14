@@ -49,7 +49,7 @@ sup { line-height: 0; }
 .track + .track { margin-top: 2.25rem; }
 .track h3 { display: flex; align-items: center; gap: 1rem; margin: 0 0 .85rem; font-size: 1rem; font-weight: 650; color: var(--green); }
 .track h3::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
-.project-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .project-list article { display: flex; flex-direction: column; padding: clamp(1.1rem, 2vw, 1.6rem); background: var(--paper); border: 1px solid var(--line); border-radius: .5rem; }
 .project-list h4 { margin: 0 0 .65rem; font: 500 clamp(1.45rem, 2vw, 1.75rem)/1.15 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
 .project-list h4 a { color: var(--ink); text-decoration: none; }
@@ -84,6 +84,6 @@ sup { line-height: 0; }
 @media (max-width: 40rem) {
   .wrap { width: calc(100% - 2rem); }
   .header-inner { min-height: 0; padding-block: .75rem; }
-  .background-grid { grid-template-columns: minmax(0, 1fr); }
+  .background-grid, .project-list { grid-template-columns: minmax(0, 1fr); }
   .papers li { grid-template-columns: minmax(0, 1fr); padding-inline: .15rem; }
 }
